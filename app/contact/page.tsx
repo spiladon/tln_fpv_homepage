@@ -1,23 +1,20 @@
-import ContactForm from "@/components/ContactForm";
+"use client";
+
+import { useEffect } from "react";
 
 export default function ContactPage() {
-  return (
-    <section className="section contact-page">
-      <div className="container contact-grid">
-        <div>
-          <p className="eyebrow">CONTACT</p>
-          <h1>Let’s talk.</h1>
-          <p className="hero-text">
-            Have a question, collaboration idea, project or just want to say
-            hello? Send me a message using the form.
-          </p>
-          <div className="contact-note">
-            <strong>Response</strong>
-            <span>I’ll get back to you as soon as possible.</span>
-          </div>
-        </div>
+  useEffect(() => {
+    window.location.replace("/#price-list");
+  }, []);
 
-        <ContactForm />
+  return (
+    <section className="section">
+      <div className="container">
+        <p className="hero-text">
+          <a className="text-link" href="/#price-list">
+            TLN FPV — kontakt / contact →
+          </a>
+        </p>
       </div>
     </section>
   );
