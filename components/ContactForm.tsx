@@ -1,24 +1,18 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import type { SiteText } from "@/lib/content";
 
-export default function ContactForm() {
+const FALLBACK_ENDPOINT = "https://formspree.io/f/xyezdavk";
+
+export default function ContactForm({ text }: { text: SiteText }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [error, setError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
-    setError("");
 
-    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
-
-    if (!endpoint) {
-      setStatus("error");
-      setError("Contact form is not configured yet.");
-      return;
-    }
-
+    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || FALLBACK_ENDPOINT;
     const form = event.currentTarget;
 
     try {
@@ -28,40 +22,41 @@ export default function ContactForm() {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({
+          ...Object.fromEntries(new FormData(form)),
+          _subject: "TLN FPV — price list request",
+        }),
       });
 
       if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.errors?.[0]?.message || "Unable to send message.");
+        throw new Error("Unable to send message.");
       }
 
       form.reset();
       setStatus("success");
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Unable to send message.");
     }
   }
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <label>
-        Name
-        <input name="name" type="text" placeholder="Your name" required />
+        {text.formName}
+        <input name="name" type="text" placeholder={text.formNamePlaceholder} required />
       </label>
 
       <label>
-        Email
+        {text.formEmail}
         <input name="email" type="email" placeholder="you@example.com" required />
       </label>
 
       <label>
-        Message
+        {text.formMessage}
         <textarea
           name="message"
-          rows={7}
-          placeholder="Write your message..."
+          rows={6}
+          placeholder={text.formMessagePlaceholder}
           required
         />
       </label>
@@ -71,14 +66,11 @@ export default function ContactForm() {
         className="button button-primary submit-button"
         disabled={status === "sending"}
       >
-        {status === "sending" ? "Sending..." : "Send message"}
+        {status === "sending" ? text.formSending : text.formSend}
       </button>
 
-      {status === "success" && (
-        <p className="form-success">Message sent successfully. Thank you!</p>
-      )}
-
-      {status === "error" && <p className="form-error">{error}</p>}
+      {status === "success" && <p className="form-success">{text.formSuccess}</p>}
+      {status === "error" && <p className="form-error">{text.formError}</p>}
     </form>
   );
 }
