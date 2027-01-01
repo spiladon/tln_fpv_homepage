@@ -587,3 +587,14 @@ h2 {
     gap: 12px;
   }
 }
+
+.contact-email {
+  margin-top: 22px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.contact-email a {
+  color: var(--accent);
+  font-weight: 700;
+}
