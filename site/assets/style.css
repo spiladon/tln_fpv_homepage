@@ -54,21 +54,23 @@ a {
 }
 
 .logo {
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  font-size: 18px;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
 }
 
-.logo span {
-  color: var(--accent);
+.logo img {
+  width: 54px;
+  height: 54px;
+  display: block;
 }
 
 .main-nav {
   display: flex;
-  gap: 28px;
-  color: var(--muted);
-  font-size: 14px;
+  gap: 32px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .main-nav a:hover,
@@ -281,9 +283,16 @@ h2 {
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
   align-items: start;
+}
+
+.video-card-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .video-card {
