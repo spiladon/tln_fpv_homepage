@@ -54,15 +54,14 @@ a {
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-size: 18px;
+  white-space: nowrap;
 }
 
-.logo img {
-  width: 54px;
-  height: 54px;
-  display: block;
+.logo span {
+  color: var(--accent);
 }
 
 .main-nav {
@@ -247,6 +246,13 @@ h2 {
   position: absolute;
   top: 55px;
   right: 20px;
+}
+
+.hero-logo {
+  width: min(72%, 320px);
+  height: auto;
+  margin: auto;
+  position: relative;
 }
 
 .hero-card span,
