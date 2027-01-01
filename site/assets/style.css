@@ -54,6 +54,9 @@ a {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 900;
   letter-spacing: 0.08em;
   font-size: 18px;
@@ -62,6 +65,13 @@ a {
 
 .logo span {
   color: var(--accent);
+}
+
+.logo-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: block;
 }
 
 .main-nav {
