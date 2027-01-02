@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tln-fpv.ee/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tln-fpv.ee/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://tln-fpv.ee/et/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tln-fpv.ee/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tln-fpv.ee/"/>
+  </url>
+  <url>
+    <loc>https://tln-fpv.ee/et/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tln-fpv.ee/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://tln-fpv.ee/et/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tln-fpv.ee/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tln-fpv.ee/"/>
+  </url>
+  <url>
+    <loc>https://tln-fpv.ee/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tln-fpv.ee/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://tln-fpv.ee/et/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tln-fpv.ee/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tln-fpv.ee/"/>
+  </url>
+</urlset>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tln-fpv.ee/sitemap.xml
